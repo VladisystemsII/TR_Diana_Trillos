@@ -26,6 +26,7 @@ const ADMIN_CONFIG = {
 
   // ── Entry IDs Form 1 ───────────────────────────────────
   ENTRY: {
+    CODIGO:          "entry.715088833",
     TITULO:          "entry.1699706084",
     DIRECCION:       "entry.1337236259",
     TIPO:            "entry.2096117089",
@@ -115,6 +116,54 @@ const BLOG_CONFIG = {
 };
 
 // ════════════════════════════════════════════════════════
+//  AGENTES
+// ════════════════════════════════════════════════════════
+
+
+const AGENTES_CONFIG = {
+  FORM_CREAR_URL:     'https://docs.google.com/forms/d/e/1FAIpQLSclZXYObmkcw7FxSVhX1QQemYqYXcJQUcEC5me2plLC_vl5Hg/formResponse',
+  FORM_MODIFICAR_URL: 'https://docs.google.com/forms/d/e/1FAIpQLSf2z85vO56AiDZTska3H8q62IU42VHBDSSimWThg6SK-0-o2Q/formResponse',
+  API_URL: 'https://script.google.com/macros/s/AKfycbwy6pGwUf5G0roGIdGaJH0c_lib1I7RemOUPv08dWyHgaWnh7s9KLwor_ejs5k2xKc3/exec',
+  ESPERA_TRIGGER_SEG: 8,
+
+  ENTRY_CREAR: {
+    NOMBRES:          'entry.1253544300',
+    APELLIDOS:        'entry.1681267627',
+    FOTO:             'entry.1216212317',
+    TIPO_DOCUMENTO:   'entry.1902258124',
+    NUMERO_DOCUMENTO: 'entry.1450230718',
+    CELULAR1:         'entry.308745003',
+    CELULAR2:         'entry.1231535817',
+    EMAIL1:           'entry.843385101',
+    EMAIL2:           'entry.966751741',
+    CODIGO:           'entry.1465266568',
+    ACTIVO:           'entry.1430429882'
+  },
+  SENTINELS_CREAR: ['entry.1902258124', 'entry.1430429882'],
+
+  ENTRY_MODIFICAR: {
+    NOMBRES:          'entry.897992764',
+    APELLIDOS:        'entry.1714146266',
+    FOTO:             'entry.432310863',
+    TIPO_DOCUMENTO:   'entry.1062832408',
+    NUMERO_DOCUMENTO: 'entry.318506778',
+    CELULAR1:         'entry.1461652083',
+    CELULAR2:         'entry.1055731405',
+    EMAIL1:           'entry.2110122166',
+    EMAIL2:           'entry.1019120200',
+    CODIGO:           'entry.2122454285',
+    ACTIVO:           'entry.1790972734'
+  },
+  SENTINELS_MODIFICAR: ['entry.1062832408', 'entry.1790972734']
+};
+
+
+
+
+
+
+
+// ════════════════════════════════════════════════════════
 //  CARGADOR DE MÓDULOS
 
 
@@ -147,7 +196,7 @@ async function cargarModulo(nombre, viewId, section, viewName, btn) {
   }
 
   try {
-    const ruta = nombre === 'blog' ? 'blog.html' : 'propiedades.html';
+    const ruta = nombre === 'blog' ? 'blog.html' : nombre === 'agentes' ? 'agentes.html' : 'propiedades.html';
     const res  = await fetch(ruta);
     if (!res.ok) throw new Error(`No se pudo cargar ${ruta}`);
     const html = await res.text();
@@ -185,7 +234,14 @@ function _activarPrimerVista(nombre, viewId, section, viewName, btn) {
     const sec  = section || 'Blog';
     const vn   = viewName|| 'Crear';
     setTimeout(() => activarVista(vid, sec, vn, btn), 0);
-  } else {
+
+    } else if (nombre === 'agentes') {
+    const vid  = viewId  || 'agente-crear';
+    const sec  = section || 'Agentes';
+    const vn   = viewName|| 'Crear';
+    setTimeout(() => activarVista(vid, sec, vn, btn), 0);
+  
+    } else {
     const vid  = viewId  || 'crear';
     const sec  = section || 'Propiedades';
     const vn   = viewName|| 'Crear';

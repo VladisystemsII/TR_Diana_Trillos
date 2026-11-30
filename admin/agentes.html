@@ -1,0 +1,295 @@
+<!-- ════════════════════════════════════════════════════════
+     agentes.html — Módulo 3: Agentes (Crear / Leer / Actualizar)
+     Se carga con cargarModulo('agentes') → fetch('agentes.html')
+     DEPENDE DE: js/agentes/agente-crear.js, agente-leer.js,
+                 agente-actualizar.js, css/admin.css, css/admin-leer.css
+     ════════════════════════════════════════════════════════ -->
+
+<!-- ══ VISTA: CREAR AGENTE ═══════════════════════════════ -->
+<div class="admin-view" id="view-agente-crear">
+  <div class="modulo-wrap" style="max-width:100%;">
+    <div class="modulo-header">
+      <h2 class="modulo-titulo">Nuevo Agente</h2>
+      <p class="modulo-sub">Completa los campos y guarda. El código del agente se genera al guardar.</p>
+    </div>
+
+    <form class="modulo-form" style="max-width:100%;" onsubmit="return false;">
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px 28px;align-items:start;">
+
+        <div class="field-group">
+          <label for="ag-nombres">Nombres <span class="req">*</span></label>
+          <input type="text" id="ag-nombres" placeholder="Ej: María Fernanda" maxlength="120" required>
+        </div>
+
+        <div class="field-group">
+          <label for="ag-apellidos">Apellidos <span class="req">*</span></label>
+          <input type="text" id="ag-apellidos" placeholder="Ej: Pérez Gómez" maxlength="120" required>
+        </div>
+
+        <div class="field-group">
+          <label for="ag-tipo">Tipo de documento</label>
+          <select id="ag-tipo">
+            <option value="">Selecciona…</option>
+            <option value="Cédula de ciudadanía">Cédula de ciudadanía</option>
+            <option value="Cédula de extranjería">Cédula de extranjería</option>
+            <option value="Pasaporte">Pasaporte</option>
+            <option value="Permiso de protección temporal">Permiso de protección temporal</option>
+            <option value="Salvoconducto">Salvoconducto</option>
+            <option value="Carné diplomático">Carné diplomático</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="ag-numero">Número de documento</label>
+          <input type="text" id="ag-numero" placeholder="Ej: 1023456789" maxlength="30">
+        </div>
+
+        <div class="field-group">
+          <label for="ag-celular1">Celular 1 <span class="req">*</span></label>
+          <input type="tel" id="ag-celular1" placeholder="Ej: 3001234567" maxlength="20" required>
+        </div>
+
+        <div class="field-group">
+          <label for="ag-celular2">Celular 2</label>
+          <input type="tel" id="ag-celular2" placeholder="Ej: 3109876543" maxlength="20">
+        </div>
+
+        <div class="field-group">
+          <label for="ag-email1">Email 1 <span class="req">*</span></label>
+          <input type="email" id="ag-email1" placeholder="Ej: maria@gmail.com" maxlength="120" required>
+        </div>
+
+        <div class="field-group">
+          <label for="ag-email2">Email 2</label>
+          <input type="email" id="ag-email2" placeholder="Ej: maria.perez@trh.co" maxlength="120">
+        </div>
+
+        <!-- FOTO -->
+        <div class="field-group">
+          <label for="file-ag">Foto del agente</label>
+          <input type="file" id="file-ag" accept="image/*" onchange="agSubirFoto(this,'ag-foto','ag-foto-preview')">
+          <img id="ag-foto-preview" alt="Foto del agente" style="display:none;margin-top:10px;max-width:120px;max-height:120px;object-fit:cover;">
+          <input type="hidden" id="ag-foto">
+        </div>
+
+        <!-- ACTIVO -->
+        <div class="field-group toggle-row">
+          <label>Activo <span class="req">*</span></label>
+          <label class="toggle-switch">
+            <input type="checkbox" id="ag-activo" checked
+                   onchange="document.getElementById('ag-activo-label').textContent = this.checked ? 'Sí' : 'No'">
+            <span class="toggle-track"><span class="toggle-thumb"></span></span>
+          </label>
+          <span id="ag-activo-label" class="toggle-label">Sí</span>
+        </div>
+
+      </div>
+
+      <!-- ACCIONES -->
+      <div class="form-actions">
+        <button type="button" class="btn-secondary" onclick="limpiarAgenteFormCrear()">Limpiar</button>
+        <button type="button" class="btn-primary" id="btn-agente-crear" onclick="crearAgente()">Guardar Agente</button>
+      </div>
+
+    </form>
+  </div>
+</div><!-- /view-agente-crear -->
+
+
+<!-- ══ VISTA: LEER AGENTES ═══════════════════════════════ -->
+<div class="admin-view" id="view-agente-leer">
+
+  <div id="agente-leer-vista-tabla">
+    <div class="view-header">
+      <p>Busca por código o explora todos los agentes. Pulsa <strong>Ver</strong> para consultar el detalle completo.</p>
+    </div>
+
+    <div class="leer-search-bar">
+      <div class="leer-search-inner">
+        <span class="leer-search-icon">⌕</span>
+        <input type="text" id="agente-leer-search" placeholder="Introduce el código del agente…"
+               oninput="filtrarAgenteLeer()" autocomplete="off">
+        <button class="leer-search-clear" onclick="document.getElementById('agente-leer-search').value='';filtrarAgenteLeer()" title="Limpiar">✕</button>
+      </div>
+      <button class="btn-secondary leer-reload-btn" onclick="recargarAgenteLeer()" title="Recargar datos">↻ Actualizar</button>
+    </div>
+
+    <div id="agente-leer-skeleton" class="skeleton-wrap" style="display:none">
+      <div class="skeleton-table-row"></div>
+      <div class="skeleton-table-row"></div>
+      <div class="skeleton-table-row"></div>
+      <div class="skeleton-table-row"></div>
+      <div class="skeleton-table-row"></div>
+    </div>
+
+    <div id="agente-leer-tabla-wrap" class="tabla-wrapper">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Código</th>
+            <th>Nombres</th>
+            <th>Apellidos</th>
+            <th>Documento</th>
+            <th>Activo</th>
+            <th>Ver</th>
+          </tr>
+        </thead>
+        <tbody id="agente-leer-tbody">
+          <tr><td colspan="6" class="empty-row">Cargando agentes…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div><!-- /agente-leer-vista-tabla -->
+
+  <div id="agente-leer-vista-ficha" style="display:none">
+    <div class="ficha-header">
+      <button class="ficha-back-btn" onclick="agenteLeerVolverListado()">← Volver al listado</button>
+    </div>
+    <div id="agente-leer-ficha"></div>
+  </div><!-- /agente-leer-vista-ficha -->
+
+</div><!-- /view-agente-leer -->
+
+
+<!-- ══ VISTA: ACTUALIZAR AGENTE ══════════════════════════ -->
+<div class="admin-view" id="view-agente-actualizar">
+
+  <div id="agente-act-vista-tabla">
+    <div class="view-header">
+      <p>Busca por código o explora todos los agentes. Pulsa <strong>Modificar</strong> para editar el agente.</p>
+    </div>
+
+    <div class="leer-search-bar">
+      <div class="leer-search-inner">
+        <span class="leer-search-icon">⌕</span>
+        <input type="text" id="agente-act-search" placeholder="Introduce el código del agente…"
+               oninput="filtrarAgenteActualizar()" autocomplete="off">
+        <button class="leer-search-clear" onclick="document.getElementById('agente-act-search').value='';filtrarAgenteActualizar()" title="Limpiar">✕</button>
+      </div>
+      <button class="btn-secondary leer-reload-btn" onclick="cargarTablaAgenteActualizar()" title="Recargar datos">↻ Actualizar</button>
+    </div>
+
+    <div id="agente-act-skeleton" class="skeleton-wrap" style="display:none">
+      <div class="skeleton-table-row"></div>
+      <div class="skeleton-table-row"></div>
+      <div class="skeleton-table-row"></div>
+      <div class="skeleton-table-row"></div>
+      <div class="skeleton-table-row"></div>
+    </div>
+
+    <div id="agente-act-tabla-wrap" class="tabla-wrapper">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>Código</th>
+            <th>Nombres</th>
+            <th>Apellidos</th>
+            <th>Activo</th>
+            <th>Acción</th>
+          </tr>
+        </thead>
+        <tbody id="agente-act-tbody">
+          <tr><td colspan="5" class="empty-row">Cargando agentes…</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div><!-- /agente-act-vista-tabla -->
+
+  <div id="agente-act-vista-form" style="display:none">
+    <div class="ficha-header">
+      <button class="ficha-back-btn" onclick="agenteActVolverListado()">← Volver al listado</button>
+    </div>
+
+    <div class="act-form-header">
+      <div class="act-meta">
+        <span class="act-meta-label">Código</span>
+        <span class="act-meta-val" id="agente-act-codigo-display">—</span>
+      </div>
+    </div>
+
+    <div class="modulo-wrap">
+      <form class="modulo-form" onsubmit="return false;">
+
+        <div class="field-group">
+          <label for="agact-nombres">Nombres <span class="req">*</span></label>
+          <input type="text" id="agact-nombres" placeholder="Ej: María Fernanda" maxlength="120" required>
+        </div>
+
+        <div class="field-group">
+          <label for="agact-apellidos">Apellidos <span class="req">*</span></label>
+          <input type="text" id="agact-apellidos" placeholder="Ej: Pérez Gómez" maxlength="120" required>
+        </div>
+
+        <div class="field-group">
+          <label for="agact-tipo">Tipo de documento</label>
+          <select id="agact-tipo">
+            <option value="">Selecciona…</option>
+            <option value="Cédula de ciudadanía">Cédula de ciudadanía</option>
+            <option value="Cédula de extranjería">Cédula de extranjería</option>
+            <option value="Pasaporte">Pasaporte</option>
+            <option value="Permiso de protección temporal">Permiso de protección temporal</option>
+            <option value="Salvoconducto">Salvoconducto</option>
+            <option value="Carné diplomático">Carné diplomático</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="agact-numero">Número de documento</label>
+          <input type="text" id="agact-numero" placeholder="Ej: 1023456789" maxlength="30">
+        </div>
+
+        <div class="field-group">
+          <label for="agact-celular1">Celular 1 <span class="req">*</span></label>
+          <input type="tel" id="agact-celular1" placeholder="Ej: 3001234567" maxlength="20" required>
+        </div>
+
+        <div class="field-group">
+          <label for="agact-celular2">Celular 2</label>
+          <input type="tel" id="agact-celular2" placeholder="Ej: 3109876543" maxlength="20">
+        </div>
+
+        <div class="field-group">
+          <label for="agact-email1">Email 1 <span class="req">*</span></label>
+          <input type="email" id="agact-email1" placeholder="Ej: maria@gmail.com" maxlength="120" required>
+        </div>
+
+        <div class="field-group">
+          <label for="agact-email2">Email 2</label>
+          <input type="email" id="agact-email2" placeholder="Ej: maria.perez@trh.co" maxlength="120">
+        </div>
+
+        <!-- FOTO -->
+        <div class="field-group">
+          <label for="file-ag-act">Foto del agente</label>
+          <input type="file" id="file-ag-act" accept="image/*" onchange="agSubirFoto(this,'agact-foto','agact-foto-preview')">
+          <img id="agact-foto-preview" alt="Foto del agente" style="display:none;margin-top:10px;max-width:160px;max-height:160px;object-fit:cover;">
+        </div>
+        <input type="hidden" id="agact-foto">
+
+        <!-- PUBLICACIÓN -->
+        <div class="form-section">
+          <h3 class="section-label">Publicación</h3>
+          <div class="field-group toggle-row">
+            <label>Activo</label>
+            <label class="toggle-switch">
+              <input type="checkbox" id="agact-activo" checked
+                     onchange="document.getElementById('agact-activo-label').textContent = this.checked ? 'Sí' : 'No'">
+              <span class="toggle-track"><span class="toggle-thumb"></span></span>
+            </label>
+            <span id="agact-activo-label" class="toggle-label">Sí</span>
+          </div>
+          <span class="field-hint">Define si el agente está activo.</span>
+        </div>
+
+        <!-- ACCIONES -->
+        <div class="form-actions">
+          <button type="button" class="btn-secondary" onclick="agenteActVolverListado()">← Volver</button>
+          <button type="button" class="btn-primary" id="agente-btn-actualizar" onclick="guardarAgenteActualizacion()">Guardar Cambios</button>
+        </div>
+
+      </form>
+    </div>
+  </div><!-- /agente-act-vista-form -->
+
+</div><!-- /view-agente-actualizar -->

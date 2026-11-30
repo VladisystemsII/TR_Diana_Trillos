@@ -139,6 +139,28 @@
           </button>
         </div>
       </div>
+
+
+            <div class="sb-nav-item">
+        <button class="sb-menu-btn" id="btn-sec-agentes">
+          <span class="sb-icon">☺</span>
+          <span class="sb-label">Agentes</span>
+          <span class="sb-arrow">▾</span>
+        </button>
+        <div class="sb-submenu" id="sbsub-agentes">
+          <button class="sb-sub" data-view="agente-crear" onclick="activarVista('agente-crear','Agentes','Crear',this)">
+            <span class="sb-sub-num">1</span><span class="sb-label"> Crear</span>
+          </button>
+          <button class="sb-sub" data-view="agente-leer" onclick="activarVista('agente-leer','Agentes','Leer',this)">
+            <span class="sb-sub-num">2</span><span class="sb-label"> Leer</span>
+          </button>
+          <button class="sb-sub" data-view="agente-actualizar" onclick="activarVista('agente-actualizar','Agentes','Actualizar',this)">
+            <span class="sb-sub-num">3</span><span class="sb-label"> Actualizar</span>
+          </button>
+        </div>
+      </div>
+
+
     
     </nav>
 
@@ -197,6 +219,11 @@
 <script src="js/blog/blog-crear.js"></script>
 <script src="js/blog/blog-leer.js"></script>
 <script src="js/blog/blog-actualizar.js"></script>
+
+
+<script src="js/agentes/agente-crear.js"></script>
+<script src="js/agentes/agente-leer.js"></script>
+<script src="js/agentes/agente-actualizar.js"></script>
 
 <script src="js/propiedades/admin-compartir-ficha.js"></script>
 

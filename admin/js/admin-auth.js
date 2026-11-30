@@ -49,6 +49,11 @@ document.addEventListener('DOMContentLoaded', () => {
       toggleSbSubmenu('blog', this);
     });
 
+      document.getElementById('btn-sec-agentes')
+    ?.addEventListener('click', function () {
+      toggleSbSubmenu('agentes', this);
+    });
+
   // Toggle "Activo" → actualizar label (módulo Crear)
   document.getElementById('f-activo')?.addEventListener('change', function () {
     document.getElementById('activo-label').textContent = this.checked ? 'Sí' : 'No';
@@ -162,13 +167,16 @@ function activarVista(viewId, section, viewName, btn) {
 
   
   const TITULOS = {
-    'crear'          : 'Nueva Propiedad',
-    'leer'           : 'Generar fichas',
-    'actualizar'     : 'Actualizar Propiedad',
-    'activar'        : 'Activar / Desactivar Propiedades',
-    'blog-crear'     : 'Nuevo Artículo',
-    'blog-leer'      : 'Consultar Artículos',
-    'blog-actualizar': 'Actualizar Artículo'
+    'crear'            : 'Nueva Propiedad',
+    'leer'             : 'Generar fichas',
+    'actualizar'       : 'Actualizar Propiedad',
+    'activar'          : 'Activar / Desactivar Propiedades',
+    'blog-crear'       : 'Nuevo Artículo',
+    'blog-leer'        : 'Consultar Artículos',
+    'blog-actualizar'  : 'Actualizar Artículo',
+    'agente-crear'     : 'Nuevo Agente',
+    'agente-leer'      : 'Consultar Agentes',
+    'agente-actualizar': 'Actualizar Agente',
   };
 
 
@@ -207,6 +215,32 @@ if (bcTitulo) {
     if (sub)     sub.classList.add('open');
     if (menuBtn) menuBtn.classList.add('active', 'open');
 
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+
+
+    // ── AGENTES ───────────────────────────────────────────
+  if (viewId.startsWith('agente-')) {
+    if (!document.getElementById(`view-${viewId}`)) {
+      cargarModulo('agentes', viewId, section, viewName, btn);
+      return;
+    }
+    document.querySelectorAll('.admin-view').forEach(v => v.classList.remove('active'));
+    const target = document.getElementById(`view-${viewId}`);
+    if (target) target.classList.add('active');
+    document.getElementById('bc-section').textContent = section;
+    document.getElementById('bc-view').textContent    = viewName;
+    const bcTitulo = document.getElementById('bc-titulo');
+    if (bcTitulo) bcTitulo.textContent = TITULOS[viewId] || viewName;
+    if (btn) {
+      document.querySelectorAll('.sb-sub').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+    const sub     = document.getElementById('sbsub-agentes');
+    const menuBtn = document.getElementById('btn-sec-agentes');
+    if (sub)     sub.classList.add('open');
+    if (menuBtn) menuBtn.classList.add('active', 'open');
     window.scrollTo({ top: 0, behavior: 'smooth' });
     return;
   }
