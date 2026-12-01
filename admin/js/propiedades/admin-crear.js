@@ -161,6 +161,7 @@ function validarForm(data) {
 
 // ── ENVIAR A GOOGLE FORMS ─────────────────────────────────
 async function crearPropiedad() {
+  if (!window.AGENTE_CODIGO_ACTUAL) { toast('Primero valide su código de agente.', 'error'); pedirCodigoAgente(() => {}); return; }
   const data  = getFormData();
   const error = validarForm(data);
   if (error) { toast(error, 'error'); return; }
@@ -191,6 +192,7 @@ async function crearPropiedad() {
   params.append(E.DESCRIPCION,     data.descripcion);
   params.append(E.INFORMACION,     data.informacion);
   params.append(E.AGENTE,          data.agente);
+  params.append(E.CODIGO, window.AGENTE_CODIGO_ACTUAL);
   params.append(E.FOTO1,           data.foto1);
   params.append(E.FOTO2,           data.foto2);
   params.append(E.FOTO3,           data.foto3);
@@ -202,12 +204,14 @@ async function crearPropiedad() {
   params.append(E.FOTO9,           data.foto9);
   params.append(E.ACTIVO_CREAR,    data.activo);
 
-  try {
+ try {
     // submitForm (en admin-auth.js) agrega fvv, pageHistory y sentinels
     await submitForm(ADMIN_CONFIG.FORM_CREAR_URL, params);
     toast(`✓ Propiedad "${data.titulo}" registrada correctamente.`, 'success', 5000);
     limpiarFormCrear();
     cargarContador();
+    window.AGENTE_CODIGO_ACTUAL = '';
+    activarVista('crear', 'Propiedades', 'Crear');
   } catch (e) {
     toast(`Error al registrar: ${e.message}`, 'error');
   } finally {

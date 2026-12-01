@@ -103,7 +103,7 @@
           <span class="sb-arrow">▾</span>
         </button>
         <div class="sb-submenu open" id="sbsub-propiedades">
-          <button class="sb-sub active" data-view="crear" onclick="activarVista('crear','Propiedades','Crear',this)">
+          <button class="sb-sub active" data-view="crear" onclick="pedirCodigoAgente(() => activarVista('crear','Propiedades','Crear',this))">
             <span class="sb-sub-num">1</span><span class="sb-label"> Crear</span>
           </button>
           <button class="sb-sub" data-view="leer" onclick="activarVista('leer','Propiedades','Leer',this)">

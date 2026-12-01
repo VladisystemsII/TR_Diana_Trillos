@@ -163,6 +163,13 @@ function toggleSbSubmenu(name, btn) {
 //  Si el módulo no está cargado aún, llama a cargarModulo()
 //  que al terminar vuelve a llamar activarVista().
 function activarVista(viewId, section, viewName, btn) {
+  
+    // Crear propiedad: sin código de agente validado no se abre el formulario
+  if (viewId === 'crear' && !window.AGENTE_CODIGO_ACTUAL) {
+    document.querySelectorAll('.admin-view').forEach(v => v.classList.remove('active'));
+    pedirCodigoAgente(() => activarVista(viewId, section, viewName, btn));
+    return;
+  }
 
 
   
@@ -360,3 +367,79 @@ function submitForm(url, params) {
 
 function showSkeleton(id) { const el = document.getElementById(id); if (el) el.style.display = 'flex'; }
 function hideSkeleton(id) { const el = document.getElementById(id); if (el) el.style.display = 'none'; }
+
+// ═══════════════════════════════════════════════════════════
+//  VENTANA PREVIA: CÓDIGO DE AGENTE (Crear propiedad)
+//  Valida contra Codigo_agente (Web App de Agentes).
+//  Guarda el código en window.AGENTE_CODIGO_ACTUAL.
+// ═══════════════════════════════════════════════════════════
+window.AGENTE_CODIGO_ACTUAL = '';
+
+function pedirCodigoAgente(alContinuar) {
+  const previo = document.getElementById('ag-previo');
+  if (previo) previo.remove();
+
+  const sb   = document.getElementById('admin-sidebar');
+  const left = sb ? Math.round(sb.getBoundingClientRect().right) : 0;
+
+  const ov = document.createElement('div');
+  ov.id = 'ag-previo';
+  ov.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:' + left +
+    'px;background:rgba(0,0,0,.45);z-index:900;display:flex;align-items:center;justify-content:center;padding:20px;';
+  ov.innerHTML =
+    '<div style="background:#fff;color:#111;border-radius:12px;max-width:420px;width:100%;padding:28px;box-shadow:0 10px 40px rgba(0,0,0,.35);">' +
+      '<h3 style="margin:0 0 8px;font-size:20px;">Crear propiedad</h3>' +
+      '<p style="margin:0 0 16px;">Introduzca su código de agente.</p>' +
+      '<input type="text" id="ag-previo-input" maxlength="20" autocomplete="off" placeholder="Ej: AVLAALB" ' +
+        'style="width:100%;box-sizing:border-box;padding:10px;font-size:16px;text-transform:uppercase;border:1px solid #bbb;border-radius:6px;">' +
+      '<p id="ag-previo-msg" style="margin:10px 0 0;min-height:20px;color:#b00020;font-size:14px;"></p>' +
+      '<div style="display:flex;gap:10px;justify-content:flex-end;margin-top:14px;">' +
+        '<button type="button" class="btn-secondary" id="ag-previo-cancelar">Cancelar</button>' +
+        '<button type="button" class="btn-primary" id="ag-previo-ok">Continuar</button>' +
+      '</div>' +
+    '</div>';
+  document.body.appendChild(ov);
+
+  const input = document.getElementById('ag-previo-input');
+  const msg   = document.getElementById('ag-previo-msg');
+  const ok    = document.getElementById('ag-previo-ok');
+
+  const onKey  = e => { if (e.key === 'Escape') cerrar(); };
+  const cerrar = () => {
+    ov.remove();
+    document.removeEventListener('keydown', onKey);
+    if (sb) sb.removeEventListener('click', cerrar);
+  };
+  document.addEventListener('keydown', onKey);
+  // Pulsar otra opción del menú también cierra la ventana
+  setTimeout(() => { if (sb) sb.addEventListener('click', cerrar); }, 0);
+  document.getElementById('ag-previo-cancelar').onclick = cerrar;
+
+  input.addEventListener('input', () => { input.value = input.value.toUpperCase(); msg.textContent = ''; });
+  input.addEventListener('keydown', e => { if (e.key === 'Enter') ok.click(); });
+  setTimeout(() => input.focus(), 50);
+
+  ok.onclick = async () => {
+    const codigo = input.value.trim().toUpperCase();
+    if (!codigo) { msg.textContent = 'Introduzca su código de agente.'; return; }
+    ok.disabled = true; ok.textContent = 'Validando…'; msg.textContent = '';
+    try {
+      const res   = await fetch(AGENTES_CONFIG.API_URL);
+      const json  = await res.json();
+      if (json && json.error) throw new Error(json.error);
+      const lista = Array.isArray(json) ? json : (json.data || json.registros || []);
+      const norm  = s => String(s).replace(/\s+/g, '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+      const val   = (r, n) => { const k = Object.keys(r).find(x => norm(x) === norm(n)); return k === undefined ? '' : String(r[k]).trim(); };
+      const fila  = lista.find(r => val(r, 'Codigo_agente').toUpperCase() === codigo);
+      if (!fila) { msg.textContent = 'Código de agente no válido.'; return; }
+      if (norm(val(fila, 'Activo')) !== 'si') { msg.textContent = 'Agente estado: inactivo.'; return; }
+      window.AGENTE_CODIGO_ACTUAL = codigo;
+      cerrar();
+      if (typeof alContinuar === 'function') alContinuar();
+    } catch (e) {
+      msg.textContent = 'No se pudo validar el código. Intente de nuevo.';
+    } finally {
+      ok.disabled = false; ok.textContent = 'Continuar';
+    }
+  };
+}
