@@ -257,7 +257,7 @@ function recargarActivar() {
 // ── UTILIDADES ────────────────────────────────────────────
 function _fmtPAct2(val) {
   if (!val || val === '—') return '';
-  const num = parseFloat(String(val).replace(/[^0-9.]/g, ''));
+  const num = Number(String(val).replace(/\./g, '').replace(/,/g, '.'));
   if (isNaN(num)) return val;
   return '$ ' + num.toLocaleString('es-CO');
 }
