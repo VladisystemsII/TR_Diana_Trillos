@@ -126,8 +126,14 @@ function mostrarPanel() {
   const t  = sessionStorage.getItem('admin_login_time') || '—';
   const el = document.getElementById('sb-last-access');
   if (el) el.textContent = `Último acceso: ${t}`;
-  // Cargar módulo de propiedades por defecto al entrar
-  cargarModulo('propiedades');
+  // Pantalla de bienvenida: no se abre ningún módulo hasta que se elija una opción del menú
+  document.querySelectorAll('.admin-view').forEach(v => v.classList.remove('active'));
+  const bv = document.getElementById('view-bienvenida');
+  const bc = document.getElementById('breadcrumb');
+  const am = document.getElementById('admin-main');
+  if (bv) bv.style.display = 'flex';
+  if (bc) bc.style.display = 'none';
+  if (am) { am.style.background = '#000'; am.style.padding = '0'; }
   cargarContador();
 }
 
@@ -170,6 +176,15 @@ function activarVista(viewId, section, viewName, btn) {
     pedirCodigoAgente(() => activarVista(viewId, section, viewName, btn));
     return;
   }
+
+
+  // Al elegir una opción del menú se oculta la bienvenida
+  const bvEl = document.getElementById('view-bienvenida');
+  const bcEl = document.getElementById('breadcrumb');
+  const amEl = document.getElementById('admin-main');
+  if (bvEl) bvEl.style.display = 'none';
+  if (bcEl) bcEl.style.display = '';
+  if (amEl) { amEl.style.background = ''; amEl.style.padding = ''; }
 
 
   
