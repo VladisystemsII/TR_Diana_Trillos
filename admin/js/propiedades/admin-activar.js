@@ -242,3 +242,26 @@ function recargarActivar() {
 }
 
 
+// ── HOOK NAVEGACIÓN ───────────────────────────────────────
+(function () {
+  const _orig = window.activarVista;
+  window.activarVista = function (viewId, section, viewName, btn) {
+    _orig(viewId, section, viewName, btn);
+    if (viewId === 'activar') initActivar();
+    if (viewId === 'actualizar') {
+      const btnAct = document.getElementById('btn-actualizar');
+      if (btnAct) {
+        btnAct.disabled = false;
+        btnAct.textContent = 'Guardar Cambios';
+      }
+    }
+  };
+})();
+
+// ── UTILIDADES ────────────────────────────────────────────
+function _fmtPAct2(val) {
+  if (!val || val === '—') return '';
+  const num = Number(String(val).replace(/\./g, '').replace(/,/g, '.'));
+  if (isNaN(num)) return val;
+  return '$ ' + num.toLocaleString('es-CO');
+}
