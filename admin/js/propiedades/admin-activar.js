@@ -59,8 +59,18 @@ function _renderTablaAct2(registros) {
     const dir     = r['Dirección exacta only admin'] || '—';
     const negocio = r['Tipo de Negocio']             || '—';
     const activo  = (r['Activo (si/no)'] || 'no').toLowerCase() === 'si';
-    const pv      = _fmtPAct2(r['Precio Venta COP']    || '');
-    const pa      = _fmtPAct2(r['Precio Arriendo COP'] || '');
+    // const pv      = _fmtPAct2(r['Precio Venta COP']    || '');
+    // const pa      = _fmtPAct2(r['Precio Arriendo COP'] || '');
+
+      const fmtPrecio = val => {
+    if (!val || val === '—') return '';
+    const num = Number(String(val).replace(/\./g, '').replace(/,/g, '.'));
+    if (isNaN(num)) return val;
+    return '$ ' + num.toLocaleString('es-CO');
+    };
+
+   const pv = fmtPrecio(r['Precio Venta COP'] || '');
+   const pa = fmtPrecio(r['Precio Arriendo COP'] || '');
 
     return `
       <div class="act2-registro${activo ? '' : ' inactivo'}" id="act2-reg-${idx}">
@@ -258,10 +268,3 @@ function recargarActivar() {
   };
 })();
 
-// ── UTILIDADES ────────────────────────────────────────────
-function _fmtPAct2(val) {
-  if (!val || val === '—') return '';
-  const num = Number(String(val).replace(/\./g, '').replace(/,/g, '.'));
-  if (isNaN(num)) return val;
-  return '$ ' + num.toLocaleString('es-CO');
-}
