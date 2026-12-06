@@ -30,3 +30,83 @@ Team Realty Group ADMINISTRACIÓN
 │   └── ------------------     ✅ 
 └──end
 
+
+
+
+Team Realty Group ADMINISTRACIÓN
+├── admin.html                ✅ CAMBIÓ: menú Agentes, 3 scripts, bienvenida, botón Crear
+├── blog.html                 ✅
+├── propiedades.html          ✅
+├── agentes.html              ✅ NUEVO
+├── ficha-pdf.html            ✅
+├── ficha-png.html            ✅
+├── ficha-whatsapp.html       ✅
+│
+├── js/
+│   ├── admin-auth.js         ✅ CAMBIÓ: rama Agentes, ventana del código, bienvenida
+│   ├── admin-config.js       ✅ CAMBIÓ: AGENTES_CONFIG, ruta de agentes.html
+│   │
+│   ├── blog/
+│   │   ├── blog-actualizar.js            ✅
+│   │   ├── blog-crear.js                 ✅
+│   │   ├── blog-leer.js                  ✅
+│   │
+│   ├── propiedades/
+│   │   ├── admin-activar.js              ✅
+│   │   ├── admin-actualizar.js           ✅
+│   │   ├── admin-compartir-ficha.js      ✅
+│   │   ├── admin-crear.js                ✅ CAMBIÓ: envía el código de agente
+│   │   ├── admin-leer.js                 ✅
+│   │
+│   ├── agentes/                          NUEVA CARPETA
+│   │   ├── agente-crear.js               ✅ NUEVO
+│   │   ├── agente-leer.js                ✅ NUEVO
+│   │   ├── agente-actualizar.js          ✅ NUEVO
+│   │
+├── css/
+│   ├── activar.css            ✅
+│   ├── admin-leer.css         ✅
+│   ├── admin.css              ✅
+│   └── ------------------     ✅
+└── end
+
+
+Team Realty Group ADMINISTRACIÓN
+├── admin.html                ✅ CAMBIÓ: menú Agentes, 3 scripts, bienvenida, botón Crear, script de filtros
+├── blog.html                 ✅
+├── propiedades.html          ✅
+├── agentes.html              ✅ NUEVO
+├── ficha-pdf.html            ✅
+├── ficha-png.html            ✅
+├── ficha-whatsapp.html       ✅
+│
+├── js/
+│   ├── admin-auth.js         ✅ CAMBIÓ: rama Agentes, ventana del código, bienvenida
+│   ├── admin-config.js       ✅ CAMBIÓ: AGENTES_CONFIG, ruta de agentes.html
+│   │
+│   ├── blog/
+│   │   ├── blog-actualizar.js            ✅
+│   │   ├── blog-crear.js                 ✅
+│   │   ├── blog-leer.js                  ✅
+│   │
+│   ├── propiedades/
+│   │   ├── admin-activar.js              ✅ CAMBIÓ: usa el filtro (cargarTablaActivar, filtrarActivar)
+│   │   ├── admin-actualizar.js           ✅ CAMBIÓ: usa el filtro (cargarTablaActualizar, filtrarActualizar)
+│   │   ├── admin-compartir-ficha.js      ✅
+│   │   ├── admin-crear.js                ✅ CAMBIÓ: envía el código de agente
+│   │   ├── admin-leer.js                 ✅ CAMBIÓ: usa el filtro (cargarTablaLeer, filtrarLeer)
+│   │
+│   ├── agentes/                          NUEVA CARPETA
+│   │   ├── agente-crear.js               ✅ NUEVO
+│   │   ├── agente-leer.js                ✅ NUEVO
+│   │   ├── agente-actualizar.js          ✅ NUEVO
+│   │
+│   ├── filtros/                          NUEVA CARPETA
+│   │   ├── filtro-propiedades.js         ✅ NUEVO: filtros de Leer, Actualizar y Activar
+│   │
+├── css/
+│   ├── activar.css            ✅
+│   ├── admin-leer.css         ✅
+│   ├── admin.css              ✅
+│   └── ------------------     ✅
+└── end

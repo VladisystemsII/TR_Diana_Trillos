@@ -87,7 +87,8 @@ async function cargarTablaActualizar() {
     const res  = await fetch(ADMIN_CONFIG.ENDPOINT);
     const json = await res.json();
     _actDatos    = json.data || json.registros || json || [];
-    _actFiltrado = [..._actDatos];
+    //_actFiltrado = [..._actDatos];
+    _actFiltrado = FiltroPropiedades.filtrar('actualizar', _actDatos);
     _renderTablaAct(_actFiltrado);
   } catch(err) {
     toast('Error al cargar propiedades: ' + err.message, 'error');
@@ -133,7 +134,8 @@ function filtrarActualizar() {
   const q = (document.getElementById('act-search')?.value || '').trim().toLowerCase();
   _actFiltrado = q
     ? _actDatos.filter(r => (r['CÓDIGO'] || '').toLowerCase().includes(q))
-    : [..._actDatos];
+    //: [..._actDatos];
+    : FiltroPropiedades.filtrar('actualizar', _actDatos);
   _renderTablaAct(_actFiltrado);
   // Coincidencia exacta → abrir directamente
   if (_actFiltrado.length === 1 && (_actFiltrado[0]['CÓDIGO'] || '').toLowerCase() === q) {

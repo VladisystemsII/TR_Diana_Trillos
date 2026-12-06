@@ -38,7 +38,8 @@ async function cargarTablaLeer() {
     const res  = await fetch(ADMIN_CONFIG.ENDPOINT);
     const json = await res.json();
     _leerDatos    = json.data || json.registros || json || [];
-    _leerFiltrado = [..._leerDatos];
+   // _leerFiltrado = [..._leerDatos];
+    _leerFiltrado = FiltroPropiedades.filtrar('leer', _leerDatos);
     _renderTabla(_leerFiltrado);
   } catch (err) {
     toast('Error al cargar propiedades: ' + err.message, 'error');
@@ -91,7 +92,8 @@ function filtrarLeer() {
   const q = (document.getElementById('leer-search')?.value || '').trim().toLowerCase();
 
   if (!q) {
-    _leerFiltrado = [..._leerDatos];
+   // _leerFiltrado = [..._leerDatos];
+   _leerFiltrado = FiltroPropiedades.filtrar('leer', _leerDatos);
   } else {
     _leerFiltrado = _leerDatos.filter(r => {
       const codigo = (r['CÓDIGO'] || '').toLowerCase();

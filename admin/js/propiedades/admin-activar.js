@@ -31,7 +31,8 @@ async function cargarTablaActivar() {
     const res  = await fetch(ADMIN_CONFIG.ENDPOINT);
     const json = await res.json();
     _act2Datos    = json.data || json.registros || json || [];
-    _act2Filtrado = [..._act2Datos];
+    //_act2Filtrado = [..._act2Datos];
+     _act2Filtrado = FiltroPropiedades.filtrar('activar', _act2Datos);
     _renderTablaAct2(_act2Filtrado);
   } catch (err) {
     toast('Error al cargar propiedades: ' + err.message, 'error');
@@ -238,7 +239,8 @@ function filtrarActivar() {
   const q = (document.getElementById('act2-search')?.value || '').trim().toLowerCase();
   _act2Filtrado = q
     ? _act2Datos.filter(r => (r['CÓDIGO'] || '').toLowerCase().includes(q))
-    : [..._act2Datos];
+    //: [..._act2Datos];
+    : FiltroPropiedades.filtrar('activar', _act2Datos);
   _renderTablaAct2(_act2Filtrado);
 }
 
